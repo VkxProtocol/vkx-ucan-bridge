@@ -12,3 +12,7 @@ npm run vectors:check      # confirm that it is up to date
 ```
 
 Every key is a public test key derived from a constant seed. Never use one for anything of value.
+
+`divergence.json` holds 33 cases that record how go-ucan and rs-ucan behave at the pinned commits. They use
+the older token formats those libraries read, so they are **not** valid UCAN 1.0.0 tokens. The two commands
+above cover this file as well.

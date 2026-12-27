@@ -1,0 +1,409 @@
+{
+  "format": 0,
+  "status": "records observed behaviour, not endorsed by the UCAN Working Group",
+  "notice": "All keys are public test keys. Never use them for anything of value.",
+  "encoding": "Tokens are base64 of the DAG-CBOR envelope. None has a time limit.",
+  "libraries": {
+    "go-ucan": "46ec5c698dec427af6823ee9337b203163538299",
+    "rs-ucan": "59ff9b9c8479b41072688d36709eb762ac9d8ecd"
+  },
+  "cases": [
+    {
+      "id": "go-ucan/control/one-link",
+      "library": "go-ucan",
+      "item": "control",
+      "description": "one delegation",
+      "invocation": "glhA1PAZJBJc+tQ/+E1jYu+y3qQSBE5czP5vjUlR37HYQg2Mwe4api7hssRVTRTl+HfvKl2PexWBFVOF6MDF7lFyCqJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIGP2wIzRXWypHQNwoUXPl1cndnlNsVZ6IlO0sOyKqxSyY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50BWVub25jZUwwMDAwMDAwMDAwMDE=",
+      "proofs": [
+        "glhAwTISFxQAvaU12j3E1h5UQ/G+jvyvoS7zjWSZcbmN+ZA0TqOWsP8lq3NVjDpkVDgbwA2R2iASWw1UvfhLr8LWDqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDAw"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "go-ucan/control/wrong-invoker",
+      "library": "go-ucan",
+      "item": "control",
+      "description": "invoker is not the audience of the delegation",
+      "invocation": "glhA8Jvm1BW0eux2plWbcNh2C1tN8VClEgrUsJaVp5pZANj+1nh0i0rHkzu7O0q7y3tmCeIRtW8Qc9A/Emda0nYPA6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rc3A5c2ZWS1ZwV0FpNDNuaUhMWGZHUTVOZENURW9peWNMbXJMUGVocXVWcUtjcHJmgdgqWCUAAXESIGP2wIzRXWypHQNwoUXPl1cndnlNsVZ6IlO0sOyKqxSyY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50BWVub25jZUwwMDAwMDAwMDAwMDI=",
+      "proofs": [
+        "glhAwTISFxQAvaU12j3E1h5UQ/G+jvyvoS7zjWSZcbmN+ZA0TqOWsP8lq3NVjDpkVDgbwA2R2iASWw1UvfhLr8LWDqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDAw"
+      ],
+      "expected": {
+        "rejectWith": "proof chain doesn't connect"
+      }
+    },
+    {
+      "id": "go-ucan/D1/root-first",
+      "library": "go-ucan",
+      "item": "D1",
+      "description": "two delegations, root first",
+      "invocation": "glhABWOV0u0GiUyGr/gtX1w47ginlTRFSzEoDS42Hjmpo6ofOF70GtyCdQM1jFcKPN141ruRJgtA8syU8jTqyTujAKJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rZzQ5TnRRUjJMeVlSRENRRks0dzFWVkhxaHlwWlNTUm83SHN5dU43U1Y3djVjcHJmgtgqWCUAAXESIGP2wIzRXWypHQNwoUXPl1cndnlNsVZ6IlO0sOyKqxSy2CpYJQABcRIgM8SoSKqrSS7/xmEeRmdz2U1mgtyi21CSQ223ey0kjBtjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2RhcmdzoWZhbW91bnQFZW5vbmNlTDAwMDAwMDAwMDAwNA==",
+      "proofs": [
+        "glhAwTISFxQAvaU12j3E1h5UQ/G+jvyvoS7zjWSZcbmN+ZA0TqOWsP8lq3NVjDpkVDgbwA2R2iASWw1UvfhLr8LWDqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDAw",
+        "glhAw7B/fT/C6EQKyQ/1ISXaJyEhixuQgUrAOB2SCWHlafYd77wlogGQxlKrT2+V86mnxh71OwiqTyA1bhHnTssyC6JhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa2c0OU50UVIyTHlZUkRDUUZLNHcxVlZIcWh5cFpTU1JvN0hzeXVON1NWN3Y1Y2NtZG0vcGF5L3RyYW5zZmVyY2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDAz"
+      ],
+      "expected": {
+        "rejectWith": "proof chain doesn't connect"
+      }
+    },
+    {
+      "id": "go-ucan/D1/leaf-first",
+      "library": "go-ucan",
+      "item": "D1",
+      "description": "two delegations, leaf first",
+      "invocation": "glhAYLkjNpcoq/2h2zrjG5OdMHqUPd/BsS56vUhfARisCpY6iiVgk2LAjNBSxXdxWYj2eVD2ilYj13YQDu30ojZaAaJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rZzQ5TnRRUjJMeVlSRENRRks0dzFWVkhxaHlwWlNTUm83SHN5dU43U1Y3djVjcHJmgtgqWCUAAXESIDPEqEiqq0ku/8ZhHkZnc9lNZoLcottQkkNtt3stJIwb2CpYJQABcRIgY/bAjNFdbKkdA3ChRc+XVyd2eU2xVnoiU7Sw7IqrFLJjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2RhcmdzoWZhbW91bnQFZW5vbmNlTDAwMDAwMDAwMDAwNQ==",
+      "proofs": [
+        "glhAw7B/fT/C6EQKyQ/1ISXaJyEhixuQgUrAOB2SCWHlafYd77wlogGQxlKrT2+V86mnxh71OwiqTyA1bhHnTssyC6JhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa2c0OU50UVIyTHlZUkRDUUZLNHcxVlZIcWh5cFpTU1JvN0hzeXVON1NWN3Y1Y2NtZG0vcGF5L3RyYW5zZmVyY2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDAz",
+        "glhAwTISFxQAvaU12j3E1h5UQ/G+jvyvoS7zjWSZcbmN+ZA0TqOWsP8lq3NVjDpkVDgbwA2R2iASWw1UvfhLr8LWDqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDAw"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "go-ucan/D2/self-issued",
+      "library": "go-ucan",
+      "item": "D2",
+      "description": "subject invokes its own capability with no proof",
+      "invocation": "glhAc60zv0zaJkjyaaeoy+JBtneh6S7tQywNJQJAI/RbmI50mDklT9+XSnqugDHTXgBAbuzCTOZIGrA92fUPPl4KB6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNjcHJmgGNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDA2",
+      "proofs": [],
+      "expected": {
+        "rejectWith": "at least one delegation must be provided"
+      }
+    },
+    {
+      "id": "go-ucan/D4/not-equal-present",
+      "library": "go-ucan",
+      "item": "D4",
+      "description": "[\"!=\",\".memo\",\"blocked\"] against {\"memo\":\"ok\"}",
+      "invocation": "glhAm2L3oWYxlGyZphe08i4HzgAQJg63Kot6RynqCPEAiE0Z4r7AmMrlY01dOqWU22Wa5f3BXMMG/vD64Y4OPHKUDKJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIBx094vkmzVDcLs68uofnAldjRptQQsP1cBf8wgspuJgY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FkbWVtb2Jva2Vub25jZUwwMDAwMDAwMDAwMDg=",
+      "proofs": [
+        "glhA0cLPluv/gMp4XXet7/cZrQdld0S1//1SLZgEtZER93408UcuevArzQFma0iZmHuV3zXmcnYowySk1fOpEw5tD6JhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBg2IhPWUubWVtb2dibG9ja2VkY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDA3"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "go-ucan/D4/not-equal-missing",
+      "library": "go-ucan",
+      "item": "D4",
+      "description": "[\"!=\",\".memo\",\"blocked\"] against {}",
+      "invocation": "glhAxgYPHDgGAAx+ynWzsoWewLDXBPY/YJcM9XhB2eLaAxshkZ9qd0St3sKTLd9BZDFHdxUuZnBJUif5mq6iMAQ1B6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIEsTvQf1x772XEdJetkLrMdtHt0v+lK3KlCNnaYgDkbNY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6Blbm9uY2VMMDAwMDAwMDAwMDEw",
+      "proofs": [
+        "glhAtJyDovrSKibMGven6gqn6XIk9PfO+bszwIzoJY7go+qEqFquUMv19iTUKegfHrPRaQ64D12jYpjQ16Mf8QIlBqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBg2IhPWUubWVtb2dibG9ja2VkY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDA5"
+      ],
+      "expected": {
+        "rejectWith": "policy is not satisfied"
+      }
+    },
+    {
+      "id": "go-ucan/D4/negated-equal-missing",
+      "library": "go-ucan",
+      "item": "D4",
+      "description": "[\"not\",[\"==\",\".memo\",\"blocked\"]] against {}",
+      "invocation": "glhAecvS9AJcyF0e1WCxYPOEILfk1r1RtT55XB0Dt47NFvPhAKxODKK2DN/R+XP+g3+K0MpAdoIW7vQvKXZZ+EKUA6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIP1I86onAougXxk0tAKfoIYE+G6jo0Rz1tDUV65rhNoBY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6Blbm9uY2VMMDAwMDAwMDAwMDEy",
+      "proofs": [
+        "glhAHzWU3EBTIHTKA6K+rhIrBMVLI1Q+k7lqSYo5RK0tV0C3ArI0qmGa8eqLeNSS79uMnfyA1DFe+ztEEnbIpCUNA6JhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBgmNub3SDYj09ZS5tZW1vZ2Jsb2NrZWRjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMTE="
+      ],
+      "expected": {
+        "rejectWith": "policy is not satisfied"
+      }
+    },
+    {
+      "id": "go-ucan/D4/not-equal-optional-missing",
+      "library": "go-ucan",
+      "item": "D4",
+      "description": "[\"!=\",\".memo?\",\"blocked\"] against {}",
+      "invocation": "glhA0lBl1KLjxEMj+d+zzmcacCtdApuQGS2rPbz89bO6k3Pt/PZU879xx/uPuKxj+sUOKEfx931ebKuogg3Ge/6hB6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIAilR56yAGBpYmVIIVLybiQN5U4XnjoPdXIgciEb4JgaY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6Blbm9uY2VMMDAwMDAwMDAwMDE0",
+      "proofs": [
+        "glhAQXT02vsNXn96wvCbUQmVsyL05JkYE+WgDz0hxQ6Rvs2AgUYQ/fSDjMid7nSucQDjAAKr3Y6f+nBCV2F0zWqfDqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBg2IhPWYubWVtbz9nYmxvY2tlZGNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZW5vbmNlTDAwMDAwMDAwMDAxMw=="
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "go-ucan/G5/argument-2^53-1",
+      "library": "go-ucan",
+      "item": "G5",
+      "description": "argument equal to 2^53-1",
+      "invocation": "glhAsuHaA35mh06FBuoNmxa5t9vDKKVY6hR2wqVq7+u0IjOhJ16F5DYpCxx7KUdMvJJROCd2c/a3aIO5FnYyyJEaC6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIGP2wIzRXWypHQNwoUXPl1cndnlNsVZ6IlO0sOyKqxSyY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50GwAf////////ZW5vbmNlTDAwMDAwMDAwMDAxNg==",
+      "proofs": [
+        "glhAwTISFxQAvaU12j3E1h5UQ/G+jvyvoS7zjWSZcbmN+ZA0TqOWsP8lq3NVjDpkVDgbwA2R2iASWw1UvfhLr8LWDqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDAw"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "go-ucan/G5/policy-2^53-1",
+      "library": "go-ucan",
+      "item": "G5",
+      "description": "policy limit equal to 2^53-1",
+      "invocation": "glhArpeIkWVwp4wxS73mMGnNUiExeA6dj2UpU/R+eheTQcp5oB7EO6f26QO5znNVg5zgrmV21qaWbpdexS940eisB6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESILNbG2ojhlNCmCr7v6AoYxSc4I0VVMb5gz6QiyVnPw0OY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50BWVub25jZUwwMDAwMDAwMDAwMTc=",
+      "proofs": [
+        "glhAD/s/yU1XdtAHx4gh2OxlqUlv30gKcTxM7oMWMODDs5rkc4GjzDTOXoFQOrLQj6jOTXZf/BkgKbX8NDg4kYXcBKJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBg2I8PWcuYW1vdW50GwAf////////Y3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDE1"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "go-ucan/G5/argument-2^53",
+      "library": "go-ucan",
+      "item": "G5",
+      "description": "argument equal to 2^53",
+      "invocation": "glhA/gbT1aqKJJvmhn6Nq/0oMZ8h/Wx4wvDrcH/PyqmKgH8HI4LSJy9k3qdV/rtvO4pTAq6z9zMU2ZfikXh8v8KEAqJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIGP2wIzRXWypHQNwoUXPl1cndnlNsVZ6IlO0sOyKqxSyY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50GwAgAAAAAAAAZW5vbmNlTDAwMDAwMDAwMDAxOQ==",
+      "proofs": [
+        "glhAwTISFxQAvaU12j3E1h5UQ/G+jvyvoS7zjWSZcbmN+ZA0TqOWsP8lq3NVjDpkVDgbwA2R2iASWw1UvfhLr8LWDqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDAw"
+      ],
+      "expected": {
+        "rejectWith": "exceeds safe bounds"
+      }
+    },
+    {
+      "id": "go-ucan/G5/policy-2^53",
+      "library": "go-ucan",
+      "item": "G5",
+      "description": "policy limit equal to 2^53",
+      "invocation": "glhALzPcHqr22y5xsotzD7MWBjxVaj7k2bHbtheqGfCVZpFKXRJkyhGVSy3Q/fS0rhpQG5v5kkYaLNPoLZv0slOLB6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIG95rs4ODJijZ97Rr6IG2hU8wDbXqXM4x5QoA3fn4k+jY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50BWVub25jZUwwMDAwMDAwMDAwMjA=",
+      "proofs": [
+        "glhASK1puVutxYHrjRQWP4Yh4itunSRgkExRu5wT0Y1k0QPCDF7qMKnazZ8JXSd2lzZpiYzBOIu1yze9Y43c1JtHA6JhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBg2I8PWcuYW1vdW50GwAgAAAAAAAAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDE4"
+      ],
+      "expected": {
+        "rejectWith": "exceeds safe bounds"
+      }
+    },
+    {
+      "id": "go-ucan/D6/released-tag",
+      "library": "go-ucan",
+      "item": "D6",
+      "description": "the accepted control with the tag ucan/dlg@1.0.0 on its delegation",
+      "invocation": "glhAhqWhaPEvZdZHFfk/DlbfdSD4WhRaCKh3GULHgwvrjSezZplPG42Q5a/7Ugzg7TjkKCeyndLDjJQyFX2LWoh5CqJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIJh5AF4BeVwow/Q/JMwa0tgdC9dQxTDcQIfpY/6MuyWFY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50BWVub25jZUwwMDAwMDAwMDAwMjI=",
+      "proofs": [
+        "glhAFwA9CaO8c3NULObHk1A+F4OSxPpzT+n7rKkb0Y9KcEXtUndGOTcGjm4HMA8MXOwDmNOHS5KiyhCHdcWUvl0tAKJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNjcG9sgGNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZW5vbmNlTDAwMDAwMDAwMDAyMQ=="
+      ],
+      "expected": {
+        "rejectWith": "data doesn't match the expected type"
+      }
+    },
+    {
+      "id": "go-ucan/D3/p256-sha2-256",
+      "library": "go-ucan",
+      "item": "D3",
+      "description": "P-256 delegation, header 3401ec0180241271",
+      "invocation": "glhAYExTAf5pFiUz9OxPsiTlobTQXJIdVe/bCcaXiQoDutzq0FAPHIXVVZ4lx4gN6qCFmnMBNKc4exkP7knjxgxEB6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIPSvPwF8bp2o2ZxbtDvX1flTaBAOdSSeM1v5p4+Pu67jY3N1Yng5ZGlkOmtleTp6RG5hZWlUNXk5b1cxTVB1YWMzbWtvZm8xekphMlhCc0JDdVpuY0d0VHNmVGVKaEtDZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDI0",
+      "proofs": [
+        "glhA68ZxKGLC6WDqx99USFgqQyFAANx8IxragEeNHa1iEi4qQXG3nTWXDVbBj4FXNHOPN3cvKVK1+GZPhGwDzxZbhKJhaEg0AewBgCQScXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDlkaWQ6a2V5OnpEbmFlaVQ1eTlvVzFNUHVhYzNta29mbzF6SmEyWEJzQkN1Wm5jR3RUc2ZUZUpoS0NjcG9sgGNzdWJ4OWRpZDprZXk6ekRuYWVpVDV5OW9XMU1QdWFjM21rb2ZvMXpKYTJYQnNCQ3VabmNHdFRzZlRlSmhLQ2Vub25jZUwwMDAwMDAwMDAwMjM="
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "go-ucan/D3/header-written-by-rs-ucan",
+      "library": "go-ucan",
+      "item": "D3",
+      "description": "P-256 delegation, header 3401ec0181241571",
+      "invocation": "glhA3l7Ti78w+Ir2Ish2wnw+5PyddcnW9PYqUQSSpX/6Xaa6VoEcR+l/YEQmI1WlzKwgsAgoSnJD+byamFUY7VblDqJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xp2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIIbQ9uSY+moK+3WrhMJ5PUxG7KFVV2DR0dUfVpmDCSbEY3N1Yng5ZGlkOmtleTp6RG5hZWlUNXk5b1cxTVB1YWMzbWtvZm8xekphMlhCc0JDdVpuY0d0VHNmVGVKaEtDZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDI2",
+      "proofs": [
+        "glhA7aeMl1Up0NKgcSrY/xFTCpkbvv9CZHYIZlqjPXHLkksRUMWYT1YTWiuACdP96umroKMzGHQaSLZR6zKjz9UnLqJhaEg0AewBgSQVcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xp2NhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDlkaWQ6a2V5OnpEbmFlaVQ1eTlvVzFNUHVhYzNta29mbzF6SmEyWEJzQkN1Wm5jR3RUc2ZUZUpoS0NjcG9sgGNzdWJ4OWRpZDprZXk6ekRuYWVpVDV5OW9XMU1QdWFjM21rb2ZvMXpKYTJYQnNCQ3VabmNHdFRzZlRlSmhLQ2Vub25jZUwwMDAwMDAwMDAwMjU="
+      ],
+      "expected": {
+        "rejectWith": "failed to verify"
+      }
+    },
+    {
+      "id": "rs-ucan/control/one-link",
+      "library": "rs-ucan",
+      "item": "control",
+      "description": "one delegation",
+      "invocation": "glhAqfOkvd2HzZBOKazVg9YsMtXFRoT1Nw/jOi/ofhiaxncnJ6nyguYjYg2ZgDhRbL642y4MliaQDDSPzZ06/HSDBaJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmehZmFtb3VudKFnSW50ZWdlcgVjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIPhbCAQGXmqyp2U1v50VdumqJwwIRusponGkBxeYC+V3Y3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI4",
+      "proofs": [
+        "glhA4pEu5rjaK+v+Ny2e5pEC/mZeRv4aB8YUYW3QlepvUBXrT8Dma0ZvNqO0502vMDF3zpCmt18GW7e1nZS0TeAwDKJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI3"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "rs-ucan/control/wrong-invoker",
+      "library": "rs-ucan",
+      "item": "control",
+      "description": "invoker is not the audience of the delegation",
+      "invocation": "glhAHGByOMvGZo+VOZ4ViRsxAIpLCRUTj/3Un/x9Cmhv2hqCuenZXb3z/fDSugVoaUEUv5EuWXM82CY3FRYVxzbhB6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmehZmFtb3VudKFnSW50ZWdlcgVjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rc3A5c2ZWS1ZwV0FpNDNuaUhMWGZHUTVOZENURW9peWNMbXJMUGVocXVWcUtjcHJmgdgqWCUAAXESIPhbCAQGXmqyp2U1v50VdumqJwwIRusponGkBxeYC+V3Y3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI5",
+      "proofs": [
+        "glhA4pEu5rjaK+v+Ny2e5pEC/mZeRv4aB8YUYW3QlepvUBXrT8Dma0ZvNqO0502vMDF3zpCmt18GW7e1nZS0TeAwDKJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI3"
+      ],
+      "expected": {
+        "rejectWith": "invalid proof issuer chain"
+      }
+    },
+    {
+      "id": "rs-ucan/D1/root-first",
+      "library": "rs-ucan",
+      "item": "D1",
+      "description": "two delegations, root first",
+      "invocation": "glhAlDbjqDwm1mIcyoidYvaocD4XkSN7apwAf+Zt/uLPKRIibKqgbwX4t3QiDXqFhJNfVxDdjCGBic8is1DPPyi5A6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmehZmFtb3VudKFnSW50ZWdlcgVjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rZzQ5TnRRUjJMeVlSRENRRks0dzFWVkhxaHlwWlNTUm83SHN5dU43U1Y3djVjcHJmgtgqWCUAAXESIPhbCAQGXmqyp2U1v50VdumqJwwIRusponGkBxeYC+V32CpYJQABcRIgZnJnUmq6O+6A6+2/y9m9LbE2qr20Fx3964tdYU6ZrcRjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2RtZXRhoGVub25jZUwwMDAwMDAwMDAwMzE=",
+      "proofs": [
+        "glhA4pEu5rjaK+v+Ny2e5pEC/mZeRv4aB8YUYW3QlepvUBXrT8Dma0ZvNqO0502vMDF3zpCmt18GW7e1nZS0TeAwDKJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI3",
+        "glhAfGuVCQOxVYezzWJOTJANf30xQITb59/DO4YcAyho7ev7eCup6IHdxcsWWJ1EWnFfimVhtd0Nv305eBv7ErHWBqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa2c0OU50UVIyTHlZUkRDUUZLNHcxVlZIcWh5cFpTU1JvN0hzeXVON1NWN3Y1Y2NtZG0vcGF5L3RyYW5zZmVyY2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDMw"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "rs-ucan/D1/leaf-first",
+      "library": "rs-ucan",
+      "item": "D1",
+      "description": "two delegations, leaf first",
+      "invocation": "glhAnwDTfuUynR9iiuQGhGYb4yZMM0MaxQJwFdVuykoYQdsI9RD1ua+TyOM5GlRCNfRTAN5ZRRpniK6TM6yGiXOpCqJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmehZmFtb3VudKFnSW50ZWdlcgVjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rZzQ5TnRRUjJMeVlSRENRRks0dzFWVkhxaHlwWlNTUm83SHN5dU43U1Y3djVjcHJmgtgqWCUAAXESIGZyZ1JqujvugOvtv8vZvS2xNqq9tBcd/euLXWFOma3E2CpYJQABcRIg+FsIBAZearKnZTW/nRV26aonDAhG6ymicaQHF5gL5Xdjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2RtZXRhoGVub25jZUwwMDAwMDAwMDAwMzI=",
+      "proofs": [
+        "glhAfGuVCQOxVYezzWJOTJANf30xQITb59/DO4YcAyho7ev7eCup6IHdxcsWWJ1EWnFfimVhtd0Nv305eBv7ErHWBqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa2c0OU50UVIyTHlZUkRDUUZLNHcxVlZIcWh5cFpTU1JvN0hzeXVON1NWN3Y1Y2NtZG0vcGF5L3RyYW5zZmVyY2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDMw",
+        "glhA4pEu5rjaK+v+Ny2e5pEC/mZeRv4aB8YUYW3QlepvUBXrT8Dma0ZvNqO0502vMDF3zpCmt18GW7e1nZS0TeAwDKJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI3"
+      ],
+      "expected": {
+        "rejectWith": "invalid proof issuer chain"
+      }
+    },
+    {
+      "id": "rs-ucan/D2/self-issued",
+      "library": "rs-ucan",
+      "item": "D2",
+      "description": "subject invokes its own capability with no proof",
+      "invocation": "glhAQdJDsLGUEk11mV1d76mK1pumph2S2wiq/jg4fLv6K/X5txJcUdPfy6Ow8l15648Al878NoUGUFn1vPC9bvy5DKJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmehZmFtb3VudKFnSW50ZWdlcgVjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNjcHJmgGNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZG1ldGGgZW5vbmNlTDAwMDAwMDAwMDAzMw==",
+      "proofs": [],
+      "expected": "accept"
+    },
+    {
+      "id": "rs-ucan/D4/not-equal-present",
+      "library": "rs-ucan",
+      "item": "D4",
+      "description": "[\"!=\",\".memo\",\"blocked\"] against {\"memo\":\"ok\"}",
+      "invocation": "glhA5ExnTsDt+9HpkJKqiZnCcoAmMW5jj8962hl+NbtL8l90ktc/VxcEo9lAFKhMq5pyt73FhMLs5X14pf+eag/aDaJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmehZG1lbW+hZlN0cmluZ2Jva2NhdWR4OGRpZDprZXk6ejZNa3R3dHFBenVENUY3N3RBTUJNd05zMUt5YlplZmY2MUVlaFY5eEIxWnBYUUc3Y2NtZG0vcGF5L3RyYW5zZmVyY2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NwcmaB2CpYJQABcRIgq3xtdcN3aAyOO/NWmI+nJ2hLpVns5d2miGgjAJcKToNjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2RtZXRhoGVub25jZUwwMDAwMDAwMDAwMzU=",
+      "proofs": [
+        "glhAdOUvicZeNsmI2l0KyfEY9D5KM9rGNRZiRvRh7xnNacvqxBQDnsyad2SeNjk8Pq173YLBObMh/ekROIr4pqWlC6JhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBg2IhPWUubWVtb2dibG9ja2VkY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDM0"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "rs-ucan/D4/not-equal-missing",
+      "library": "rs-ucan",
+      "item": "D4",
+      "description": "[\"!=\",\".memo\",\"blocked\"] against {}",
+      "invocation": "glhAjQu0BHgKIoeN5hk2kQ8N9tGXTx+FwfM8NvyGtV/OyHYlQb/fE4SOqT+AjDnu8MxhPdjjerDLCVGlGtRIqPKcAqJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmegY2F1ZHg4ZGlkOmtleTp6Nk1rdHd0cUF6dUQ1Rjc3dEFNQk13TnMxS3liWmVmZjYxRWVoVjl4QjFacFhRRzdjY21kbS9wYXkvdHJhbnNmZXJjZXhw9mNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiDfiE6pkNNSyj61sEVWORUKAiLJoSCVeCgspmKSiFcfm2NzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZG1ldGGgZW5vbmNlTDAwMDAwMDAwMDAzNw==",
+      "proofs": [
+        "glhAQeYSspWELyGGlpjja3oAmqcMSKWY28hweSrUD1Xx00DkhS+uJ2ByHN6cPKJ552YY7xq2+YHDlyNHIzF0ea4+BqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBg2IhPWUubWVtb2dibG9ja2VkY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDM2"
+      ],
+      "expected": {
+        "rejectWith": "Key not found"
+      }
+    },
+    {
+      "id": "rs-ucan/D4/negated-equal-missing",
+      "library": "rs-ucan",
+      "item": "D4",
+      "description": "[\"not\",[\"==\",\".memo\",\"blocked\"]] against {}",
+      "invocation": "glhAKrcO9fgtpgp/HQzLkkjCj3MQEKAMQYSj+qb9JxvJq1eEm2uoLAOeK5J5AGLq8gPjEb/hMPesnih5X83CiLS/AqJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmegY2F1ZHg4ZGlkOmtleTp6Nk1rdHd0cUF6dUQ1Rjc3dEFNQk13TnMxS3liWmVmZjYxRWVoVjl4QjFacFhRRzdjY21kbS9wYXkvdHJhbnNmZXJjZXhw9mNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiCrZu58DgtT7xgg31PcX98EkBI9TUCBGiTE/QEWTDV/jmNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZG1ldGGgZW5vbmNlTDAwMDAwMDAwMDAzOQ==",
+      "proofs": [
+        "glhAuwh04ehiTeD+sQlj7wxatNMGDPyqgUAxyAPlEQT6hL3Vcd0l5nJaFgtRiDEfBvFiqIbIiMmI68esweb9OqRKCqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBgmNub3SDYj09ZS5tZW1vZ2Jsb2NrZWRjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2RtZXRhoGVub25jZUwwMDAwMDAwMDAwMzg="
+      ],
+      "expected": {
+        "rejectWith": "Key not found"
+      }
+    },
+    {
+      "id": "rs-ucan/D4/not-equal-optional-missing",
+      "library": "rs-ucan",
+      "item": "D4",
+      "description": "[\"!=\",\".memo?\",\"blocked\"] against {}",
+      "invocation": "glhAPKRPYiH5bPQ2Ulod9zNK9RChJvnHB+NIbRO5lYvZrA9zyiaEgwLp8MYKmPwRbu9H5zVEhZvQhb2++9f8KtBgBaJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmegY2F1ZHg4ZGlkOmtleTp6Nk1rdHd0cUF6dUQ1Rjc3dEFNQk13TnMxS3liWmVmZjYxRWVoVjl4QjFacFhRRzdjY21kbS9wYXkvdHJhbnNmZXJjZXhw9mNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiAVHYNF3r0GjBnq28FD5h3I29Z9LL0XRs0jdg92wQFEIWNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZG1ldGGgZW5vbmNlTDAwMDAwMDAwMDA0MQ==",
+      "proofs": [
+        "glhA7td5MeYefDZ9e1VRkXMJfGVcYC33MeBBiCOBk9PkWTTmqw7fhjJMq0iC54ME+309QxbIiT5rAHTaDeE/BuB+C6JhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBg2IhPWYubWVtbz9nYmxvY2tlZGNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZG1ldGGgZW5vbmNlTDAwMDAwMDAwMDA0MA=="
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "rs-ucan/G5/argument-2^53-1",
+      "library": "rs-ucan",
+      "item": "G5",
+      "description": "argument equal to 2^53-1",
+      "invocation": "glhAyLePx4/W2smNYXvDtpa/8Z5+2qw03OPHuCCOONkfW0X7KqCDGiv3WjhTVWPCZNPiVuJWr+MYH1U5Gnsi7F+SDqJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmehZmFtb3VudKFnSW50ZWdlchsAH////////2NhdWR4OGRpZDprZXk6ejZNa3R3dHFBenVENUY3N3RBTUJNd05zMUt5YlplZmY2MUVlaFY5eEIxWnBYUUc3Y2NtZG0vcGF5L3RyYW5zZmVyY2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NwcmaB2CpYJQABcRIg+FsIBAZearKnZTW/nRV26aonDAhG6ymicaQHF5gL5Xdjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2RtZXRhoGVub25jZUwwMDAwMDAwMDAwNDM=",
+      "proofs": [
+        "glhA4pEu5rjaK+v+Ny2e5pEC/mZeRv4aB8YUYW3QlepvUBXrT8Dma0ZvNqO0502vMDF3zpCmt18GW7e1nZS0TeAwDKJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI3"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "rs-ucan/G5/policy-2^53-1",
+      "library": "rs-ucan",
+      "item": "G5",
+      "description": "policy limit equal to 2^53-1",
+      "invocation": "glhAc8SkiXuwLgoeXTW+41ErS17q4QW64ufPDAWb5xdyKJDhOoUPOUmtshdLln2zTibHpU1R5oFPm4LFa8NYuDc5CaJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmehZmFtb3VudKFnSW50ZWdlcgVjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESICXfzJTlH+6DFjueGHYir3TVtLfV93PNrhi9zkEOZVrrY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDQ0",
+      "proofs": [
+        "glhAOdIVxJ7oj0qP+3+4iudVubmTLIB2crbednySJlGY7CN2KtzfXPU11ZuQ/1NEjEsm5C07QN0H/CrgNq72vk8nBqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBg2I8PWcuYW1vdW50GwAf////////Y3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDQy"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "rs-ucan/G5/argument-2^53",
+      "library": "rs-ucan",
+      "item": "G5",
+      "description": "argument equal to 2^53",
+      "invocation": "glhAoT0ecTFAoJ7+BCPx27UvZjjz4JlW6EvVBairX7JB3wPvXbbdbqKNSitiuRhuhtL2EBj7Bk1pIQ67p/7GJQmdBKJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmehZmFtb3VudKFnSW50ZWdlchsAIAAAAAAAAGNhdWR4OGRpZDprZXk6ejZNa3R3dHFBenVENUY3N3RBTUJNd05zMUt5YlplZmY2MUVlaFY5eEIxWnBYUUc3Y2NtZG0vcGF5L3RyYW5zZmVyY2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NwcmaB2CpYJQABcRIg+FsIBAZearKnZTW/nRV26aonDAhG6ymicaQHF5gL5Xdjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2RtZXRhoGVub25jZUwwMDAwMDAwMDAwNDY=",
+      "proofs": [
+        "glhA4pEu5rjaK+v+Ny2e5pEC/mZeRv4aB8YUYW3QlepvUBXrT8Dma0ZvNqO0502vMDF3zpCmt18GW7e1nZS0TeAwDKJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI3"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "rs-ucan/G5/policy-2^53",
+      "library": "rs-ucan",
+      "item": "G5",
+      "description": "policy limit equal to 2^53",
+      "invocation": "glhAxSyQmsPPPw42jV2OW3fu0xO4JH4LnRONJCNJh2HGToTLEVYRBYu/aQ+AO3uBFR1USyATDUVysvEEzlS+tXBpBaJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmehZmFtb3VudKFnSW50ZWdlcgVjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIMZzHbjurgGrCAtFOSwvOMT7KrTMLmBZt3Q2mKKM320+Y3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDQ3",
+      "proofs": [
+        "glhA+JFBJ/dBgozDTsbXJCpTRztQjbXznOL6kqs7oSKgcLDz8bzFbbnOdHTkkkpdO+XzRRNT+io+faw99TwZ4RGgAqJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yBg2I8PWcuYW1vdW50GwAgAAAAAAAAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDQ1"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "rs-ucan/D7/args-name",
+      "library": "rs-ucan",
+      "item": "D7",
+      "description": "arguments under \"args\"",
+      "invocation": "glhAoNvQcpD9vmEZUoZ8uF6VJaglRWUgOKzRQlJ1E/qzgAf/BhBjfwRTrGlJNRnPSadN1Ov0Qw2xIxSynyFjOXAfDKJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhdWR4OGRpZDprZXk6ejZNa3R3dHFBenVENUY3N3RBTUJNd05zMUt5YlplZmY2MUVlaFY5eEIxWnBYUUc3Y2NtZG0vcGF5L3RyYW5zZmVyY2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NwcmaB2CpYJQABcRIg+FsIBAZearKnZTW/nRV26aonDAhG6ymicaQHF5gL5Xdjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2RhcmdzoWZhbW91bnShZ0ludGVnZXIFZG1ldGGgZW5vbmNlTDAwMDAwMDAwMDA0OA==",
+      "proofs": [
+        "glhA4pEu5rjaK+v+Ny2e5pEC/mZeRv4aB8YUYW3QlepvUBXrT8Dma0ZvNqO0502vMDF3zpCmt18GW7e1nZS0TeAwDKJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI3"
+      ],
+      "expected": {
+        "rejectWith": "`arg`"
+      }
+    },
+    {
+      "id": "rs-ucan/D7/plain-arguments",
+      "library": "rs-ucan",
+      "item": "D7",
+      "description": "argument written as 5",
+      "invocation": "glhA9xFG8aEbYQmhRExBWtcurjPm288sMpyi3b/V94m6KPtW8mPg1SHivCg4jtYKfAU0WzJkrlx4wNvPyTCtUv2MA6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqWNhcmehZmFtb3VudAVjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIPhbCAQGXmqyp2U1v50VdumqJwwIRusponGkBxeYC+V3Y3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDQ4",
+      "proofs": [
+        "glhA4pEu5rjaK+v+Ny2e5pEC/mZeRv4aB8YUYW3QlepvUBXrT8Dma0ZvNqO0502vMDF3zpCmt18GW7e1nZS0TeAwDKJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI3"
+      ],
+      "expected": {
+        "rejectWith": "TypeMismatch"
+      }
+    },
+    {
+      "id": "rs-ucan/D7/no-audience",
+      "library": "rs-ucan",
+      "item": "D7",
+      "description": "optional \"aud\" left out",
+      "invocation": "glhATrPu6oPpB/an86PW9vseM/y6fEhmb/srpyEM6AkD71eht8yU/LO+uBx+eW6LtJkkAwvA29XSVeSB8CpzyVBgAKJhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqGNhcmehZmFtb3VudKFnSW50ZWdlcgVjY21kbS9wYXkvdHJhbnNmZXJjZXhw9mNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiD4WwgEBl5qsqdlNb+dFXbpqicMCEbrKaJxpAcXmAvld2NzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZG1ldGGgZW5vbmNlTDAwMDAwMDAwMDA0OA==",
+      "proofs": [
+        "glhA4pEu5rjaK+v+Ny2e5pEC/mZeRv4aB8YUYW3QlepvUBXrT8Dma0ZvNqO0502vMDF3zpCmt18GW7e1nZS0TeAwDKJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI3"
+      ],
+      "expected": {
+        "rejectWith": "`aud`"
+      }
+    },
+    {
+      "id": "rs-ucan/D7/no-meta",
+      "library": "rs-ucan",
+      "item": "D7",
+      "description": "optional \"meta\" left out",
+      "invocation": "glhAyFqqf0HRpVo8ojJzkIiGO6+QsL+93aEyHHcY5XbUi8eTN+a95K8papHb2DcWCWeu0woBUAZ+z1Jf7o14QWgOB6JhaEg0Ae0B7QETcXN1Y2FuL2ludkAxLjAuMC1yYy4xqGNhcmehZmFtb3VudKFnSW50ZWdlcgVjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHD2Y2lzc3g4ZGlkOmtleTp6Nk1rcUdDM25XWmhZaWVFVlRWREtXNXY1ODhDaUdmc0RTbVJWRzlad3dXVHZMU0tjcHJmgdgqWCUAAXESIPhbCAQGXmqyp2U1v50VdumqJwwIRusponGkBxeYC+V3Y3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDQ4",
+      "proofs": [
+        "glhA4pEu5rjaK+v+Ny2e5pEC/mZeRv4aB8YUYW3QlepvUBXrT8Dma0ZvNqO0502vMDF3zpCmt18GW7e1nZS0TeAwDKJhaEg0Ae0B7QETcXN1Y2FuL2RsZ0AxLjAuMC1yYy4xqGNhdWR4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY2NtZGQvcGF5Y2V4cPZjaXNzeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Nwb2yAY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkbWV0YaBlbm9uY2VMMDAwMDAwMDAwMDI3"
+      ],
+      "expected": {
+        "rejectWith": "`meta`"
+      }
+    }
+  ]
+}

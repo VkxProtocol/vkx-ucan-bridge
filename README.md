@@ -27,17 +27,17 @@ These are the subject of
 
 ## What works today
 
-| Area                                                                      | Status                                           |
-| ------------------------------------------------------------------------- | ------------------------------------------------ |
-| UCAN 1.0 envelope, `did:key`, Ed25519, P-256 and secp256k1 signatures     | Prototype, tested                                |
-| Proof-chain validation: issuer, audience, subject, time, command, policy  | Prototype, tested                                |
-| Replay and revocation interfaces                                          | Interface, with in-memory reference for replay   |
-| Cumulative spending limit across a delegation chain                       | Prototype of a **non-standard** convention       |
-| Deterministic test vectors                                                | 29 vectors, reproducible in CI                   |
-| Cross-check with [iso-ucan](https://github.com/hugomrdias/iso-repo) 3.0.0 | Runs in CI, one known difference                 |
-| EIP-712 varsig, WebAuthn, receipts                                        | **Not implemented.** Design notes only           |
-| Filecoin Pay                                                              | **Not integrated.** No transaction has been made |
-| Rust and Go runners                                                       | **Not implemented**                              |
+| Area                                                                                                                    | Status                                                                             |
+| ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| UCAN 1.0 envelope, `did:key`, Ed25519, P-256 and secp256k1 signatures                                                   | Prototype, tested                                                                  |
+| Proof-chain validation: issuer, audience, subject, time, command, policy                                                | Prototype, tested                                                                  |
+| Replay and revocation interfaces                                                                                        | Interface, with in-memory reference for replay                                     |
+| Cumulative spending limit across a delegation chain                                                                     | Prototype of a **non-standard** convention                                         |
+| Deterministic test vectors                                                                                              | 29 vectors, reproducible in CI                                                     |
+| Cross-check with [iso-ucan](https://github.com/hugomrdias/iso-repo) 3.0.0                                               | Runs in CI, one known difference                                                   |
+| EIP-712 varsig, WebAuthn, receipts                                                                                      | **Not implemented.** Design notes only                                             |
+| Filecoin Pay                                                                                                            | **Not integrated.** No transaction has been made                                   |
+| Go and Rust runners for [go-ucan](https://github.com/ucan-wg/go-ucan) and [rs-ucan](https://github.com/ucan-wg/rs-ucan) | Run in CI. Neither decodes 1.0.0 invocations yet, so they record known differences |
 
 The prototype passes every UCAN 1.0.0 fixture published in `ucan-wg/spec` at the
 [pinned commit](docs/upstream-references.md). That covers those fixtures only. It is not a claim of full
@@ -100,15 +100,15 @@ Other commands: `npm run typecheck`, `npm run lint`, `npm run vectors:check`, `n
 
 ## Where things are
 
-| Path                                                                                                                                    | Content                                                        |
-| --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| [packages/core](packages/core/src)                                                                                                      | The working prototype                                          |
-| [packages/eip712](packages/eip712), [webauthn](packages/webauthn), [receipts](packages/receipts), [filecoin-pay](packages/filecoin-pay) | Placeholders that state what is planned                        |
-| [interoperability](interoperability)                                                                                                    | Test vectors, upstream fixtures and the JavaScript cross-check |
-| [examples/agent-delegation](examples/agent-delegation)                                                                                  | The simulation above                                           |
-| [docs/specification-gap-analysis.md](docs/specification-gap-analysis.md)                                                                | Gaps and disagreements found, with evidence                    |
-| [docs/threat-model.md](docs/threat-model.md)                                                                                            | Threats, what covers them and what does not                    |
-| [grants/filecoin](grants/filecoin)                                                                                                      | Draft proposal, milestones, budget and acceptance criteria     |
+| Path                                                                                                                                    | Content                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [packages/core](packages/core/src)                                                                                                      | The working prototype                                                   |
+| [packages/eip712](packages/eip712), [webauthn](packages/webauthn), [receipts](packages/receipts), [filecoin-pay](packages/filecoin-pay) | Placeholders that state what is planned                                 |
+| [interoperability](interoperability)                                                                                                    | Test vectors, upstream fixtures, and the JavaScript, Go and Rust checks |
+| [examples/agent-delegation](examples/agent-delegation)                                                                                  | The simulation above                                                    |
+| [docs/specification-gap-analysis.md](docs/specification-gap-analysis.md)                                                                | Gaps and disagreements found, with evidence                             |
+| [docs/threat-model.md](docs/threat-model.md)                                                                                            | Threats, what covers them and what does not                             |
+| [grants/filecoin](grants/filecoin)                                                                                                      | Draft proposal, milestones, budget and acceptance criteria              |
 
 ## Security
 

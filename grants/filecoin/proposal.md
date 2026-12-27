@@ -45,8 +45,9 @@ Dates and payments are in [milestones.md](milestones.md) and [budget.md](budget.
 
 A research prototype, written for this project before any funding, validates UCAN 1.0 delegations and
 invocations. It passes the UCAN 1.0.0 fixtures at the revision listed in
-[upstream-references.md](../../docs/upstream-references.md) and is compared with iso-ucan in CI. EIP-712,
-WebAuthn, receipts, Filecoin Pay, Rust and Go are not implemented.
+[upstream-references.md](../../docs/upstream-references.md) and is compared with iso-ucan in CI. Go and
+Rust runners record where go-ucan and rs-ucan differ from the specification. EIP-712, WebAuthn, receipts and
+Filecoin Pay are not implemented.
 
 ## Working with others
 

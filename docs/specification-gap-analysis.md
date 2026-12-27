@@ -3,7 +3,8 @@
 First pass, 2026-12-27, against the revisions in [upstream-references.md](upstream-references.md). Each
 item says how it was established:
 
-- **Executed**: reproduced by a test in this repository.
+- **Executed**: reproduced by a test in this repository. For Go and Rust these are the
+  [Go](../interoperability/go) and [Rust](../interoperability/rust) runners, at the pinned commits.
 - **Read**: found by reading the specification or source. It still needs a reproduction.
 
 None of these items has been confirmed by the upstream maintainers unless a link says so.
@@ -46,46 +47,51 @@ Policies are evaluated against one invocation, so `["<=", ".amount", 10]` allows
 of 10. A total needs state held by the executor and an agreed way to sign the ceiling. The convention
 tried here is described in [architecture.md](architecture.md#cumulative-spending).
 
-### G5. Token amounts do not fit in portable integers (read)
+### G5. Token amounts do not fit in portable integers (executed)
 
 go-ucan [refuses integers outside 53 bits](https://github.com/ucan-wg/go-ucan/blob/46ec5c698dec427af6823ee9337b203163538299/pkg/policy/limits/int.go)
-in arguments and policies. USDFC on Calibration reports 18 decimals, so the largest such amount in base
-units is about 0.009 USDFC. A profile must define a coarser unit or another encoding.
+in arguments and policies: 2^53 - 1 is accepted and 2^53 is not. rs-ucan accepts both. USDFC on Calibration
+reports 18 decimals, so the largest such amount in base units is about 0.009 USDFC. A profile must define a
+coarser unit or another encoding.
 
 ## Implementations that disagree
 
-### D1. Order of the proof list (read, known upstream)
+### D1. Order of the proof list (executed, known upstream)
 
 The invocation specification lists proofs
 [starting from the root](https://github.com/ucan-wg/invocation/blob/0f4c11325af6aca298b565cc19e90009d10e0197/README.md#proofs).
 go-ucan requires them
 [from the leaf to the root](https://github.com/ucan-wg/go-ucan/blob/46ec5c698dec427af6823ee9337b203163538299/token/invocation/invocation.go#L62-L63).
-A chain of two or more delegations cannot satisfy both. The maintainers discussed the order in
-[go-ucan #116](https://github.com/ucan-wg/go-ucan/pull/116). iso-ucan and this prototype follow the
-specification (vector `invalid-012`).
+It refuses a chain of two in the specified order and accepts the same chain reversed. rs-ucan, iso-ucan
+and this prototype follow the specification (vector `invalid-012`). The maintainers discussed the order in
+[go-ucan #116](https://github.com/ucan-wg/go-ucan/pull/116).
 
-### D2. Self-issued invocations (read, known upstream)
+### D2. Self-issued invocations (executed, known upstream)
 
 The upstream fixture `self signed` is valid with no proof. go-ucan
-[requires at least one](https://github.com/ucan-wg/go-ucan/blob/46ec5c698dec427af6823ee9337b203163538299/token/invocation/proof.go#L54-L57).
-This was raised in the same pull request.
+[requires at least one](https://github.com/ucan-wg/go-ucan/blob/46ec5c698dec427af6823ee9337b203163538299/token/invocation/proof.go#L54-L57),
+and [PR #120](https://github.com/ucan-wg/go-ucan/pull/120) proposes to change that. rs-ucan accepts an
+invocation issued by its subject with no proof.
 
-### D3. ES256 header in the Rust `varsig` crate (read)
+### D3. ES256 header in the Rust `varsig` crate (executed)
 
 rs-ucan writes ES256 as
-[`0x1201, 0x15`](https://github.com/ucan-wg/rs-ucan/blob/59ff9b9c8479b41072688d36709eb762ac9d8ecd/varsig/src/signature/ecdsa.rs#L60).
-In the multicodec table these are P-384 and SHA3-384. go-varsig, iso-ucan and this prototype use
-`0x1200, 0x12`, which are P-256 and SHA2-256. A P-256 token from one side would be rejected by the other.
+[`0x1201, 0x15`](https://github.com/ucan-wg/rs-ucan/blob/59ff9b9c8479b41072688d36709eb762ac9d8ecd/varsig/src/signature/ecdsa.rs#L60),
+and refuses to read `0x1200, 0x12`. In the multicodec table the first pair is P-384 and SHA3-384, and the
+second is P-256 and SHA2-256. go-ucan, iso-ucan and this prototype use the second. go-ucan refuses a P-256
+delegation that carries the Rust header, and accepts it with the standard one. The `ucan` crate itself only
+enables Ed25519, so this affects direct users of `varsig`.
 
-### D4. Missing map keys in a policy (executed for JavaScript, read for Go)
+### D4. Missing map keys in a policy (executed)
 
 The delegation specification says that an unresolved selector makes a statement false, and also that a
 missing map key
 [selects `null`](https://github.com/ucan-wg/delegation/blob/1cb32dbc9d4d15a23bf9844a02515d760b81e816/README.md#validation).
 So `["!=", ".memo", "blocked"]` with no `memo` is true in iso-ucan and here (vector `contested-003`).
 go-ucan [treats the key as unresolved](https://github.com/ucan-wg/go-ucan/blob/46ec5c698dec427af6823ee9337b203163538299/pkg/policy/selector/selector.go#L150),
-which makes the statement fail. The same delegation can allow an action in one service and forbid it in
-another.
+which makes the statement fail. rs-ucan reports an error, which also refuses the invocation. In both,
+`["not", ["==", ".memo", "blocked"]]` is refused too, and the optional selector `.memo?` is accepted. The
+same delegation can allow an action in one service and forbid it in another.
 
 ### D5. Powerline with a broader command (executed)
 
@@ -94,6 +100,26 @@ in which `/msg/send` is followed by a powerline for `/`. The core specification 
 [restate or attenuate](https://github.com/ucan-wg/spec/blob/8072f3f23f451eaa1271269fe763aebcf294f4db/README.md#attenuation).
 iso-ucan 3.0.0 rejects the chain and this prototype accepts it (vector `contested-001`). Accepting does
 not widen authority here, because the invocation is checked against every delegation.
+
+### D6. go-ucan reads release-candidate tokens only (executed, known upstream)
+
+go-ucan expects the tag
+[`ucan/dlg@1.0.0-rc.1`](https://github.com/ucan-wg/go-ucan/blob/46ec5c698dec427af6823ee9337b203163538299/token/delegation/schema.go#L21),
+and the [matching one](https://github.com/ucan-wg/go-ucan/blob/46ec5c698dec427af6823ee9337b203163538299/token/invocation/schema.go#L22)
+for invocations. A delegation it accepts is refused when only the tag changes to `ucan/dlg@1.0.0`, and it
+decodes none of the invocations in `core.json`. The transition is discussed in
+[go-ucan #125](https://github.com/ucan-wg/go-ucan/issues/125).
+
+### D7. rs-ucan uses another token format (executed)
+
+rs-ucan also writes `1.0.0-rc.1` tags. Its invocations differ from the 1.0.0 text in four more ways:
+
+- Arguments are in [`arg`](https://github.com/ucan-wg/rs-ucan/blob/59ff9b9c8479b41072688d36709eb762ac9d8ecd/ucan/src/invocation.rs#L156), not `args`.
+- Each argument is wrapped in its type, so `5` is written as `{"Integer": 5}`.
+- `aud` and `meta`, both optional in the specification, are required.
+- The signature covers the payload alone. The specification signs the varsig header and the tag with it.
+
+It decodes none of the invocations in `core.json`. We found no upstream report of these four points.
 
 ## Text to correct
 
@@ -117,5 +143,4 @@ produce different revocation tokens.
 
 ## Next steps
 
-Reproduce D1 to D4 by running the Go and Rust libraries, then report whatever is confirmed and not yet
-known upstream. This is part of milestone M1.
+Report upstream whatever is confirmed and not yet known there. This is part of milestone M1.
