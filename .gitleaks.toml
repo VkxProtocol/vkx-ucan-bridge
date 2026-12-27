@@ -1,0 +1,13 @@
+title = "vkx-ucan-bridge"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "did:key identifiers are public keys"
+regexTarget = "secret"
+regexes = ['''^z(6Mk|Dn|Q3s)[1-9A-HJ-NP-Za-km-z]{40,50}$''']
+
+[[allowlists]]
+description = "Public test keys published by the UCAN Working Group"
+paths = ['''^interoperability/upstream-fixtures/delegation\.json$''']

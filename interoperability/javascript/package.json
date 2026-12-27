@@ -1,0 +1,12 @@
+{
+  "name": "@vkx-ucan-bridge/interop-javascript",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "devDependencies": {
+    "iso-did": "4.0.0",
+    "iso-signatures": "0.7.1",
+    "iso-ucan": "3.0.0"
+  }
+}

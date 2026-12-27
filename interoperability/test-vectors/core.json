@@ -1,0 +1,448 @@
+{
+  "format": 0,
+  "status": "experimental, not endorsed by the UCAN Working Group",
+  "notice": "All keys are public test keys. Never use them for anything of value.",
+  "encoding": "Tokens are base64 of the DAG-CBOR envelope. Seeds are hex.",
+  "keys": {
+    "owner": {
+      "algorithm": "Ed25519",
+      "seed": "1111111111111111111111111111111111111111111111111111111111111111",
+      "did": "did:key:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S"
+    },
+    "agent": {
+      "algorithm": "Ed25519",
+      "seed": "2222222222222222222222222222222222222222222222222222222222222222",
+      "did": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK"
+    },
+    "subAgent": {
+      "algorithm": "Ed25519",
+      "seed": "3333333333333333333333333333333333333333333333333333333333333333",
+      "did": "did:key:z6Mkg49NtQR2LyYRDCQFK4w1VVHqhypZSSRo7HsyuN7SV7v5"
+    },
+    "service": {
+      "algorithm": "Ed25519",
+      "seed": "4444444444444444444444444444444444444444444444444444444444444444",
+      "did": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7"
+    },
+    "outsider": {
+      "algorithm": "Ed25519",
+      "seed": "5555555555555555555555555555555555555555555555555555555555555555",
+      "did": "did:key:z6Mksp9sfVKVpWAi43niHLXfGQ5NdCTEoiycLmrLPehquVqK"
+    },
+    "ownerP256": {
+      "algorithm": "ES256",
+      "seed": "6666666666666666666666666666666666666666666666666666666666666666",
+      "did": "did:key:zDnaeiT5y9oW1MPuac3mkofo1zJa2XBsBCuZncGtTsfTeJhKC"
+    },
+    "ownerK256": {
+      "algorithm": "ES256K",
+      "seed": "7777777777777777777777777777777777777777777777777777777777777777",
+      "did": "did:key:zQ3shnows4xT8sZbHbQAUjecDi9ZpQUwmn7nnC73YJWderNfK"
+    }
+  },
+  "vectors": [
+    {
+      "id": "valid-001",
+      "description": "one Ed25519 delegation",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAsp0R7eIWFo/U3zFnSaZ+MMf/n7Twn4rGxVdo/2tzakXbVn0sQfq5bZlA61G8EfycFK8flG551u71WRC/wny3AqJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ymNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDAx",
+      "proofs": [
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA="
+      ],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid-002",
+      "description": "one ES256 (P-256) delegation",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAMVHHmFpzoZgWKrfsM2qny+dzOSgjhI3AKxtJXNX1HoXmmtyGOEnGJ97MZlHSWTBP9M+udf6d/Ey25YUrOu9DDaJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiD9MynRYo9KYBJaZXz9XJZKCxKh4mcQrlcR97wFcyV5pGNzdWJ4OWRpZDprZXk6ekRuYWVpVDV5OW9XMU1QdWFjM21rb2ZvMXpKYTJYQnNCQ3VabmNHdFRzZlRlSmhLQ2RhcmdzoWZhbW91bnQFZW5vbmNlTDAwMDAwMDAwMDAwMw==",
+      "proofs": [
+        "glhAOtTFMdm5aIALJrpn5MYW9mNJzyzZqniQRGf9KuTOEjQ5ADp42DWejE61HRtg4Df2BlgAQHRilP/chhyV9w1URaJhaEg0AewBgCQScW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OWRpZDprZXk6ekRuYWVpVDV5OW9XMU1QdWFjM21rb2ZvMXpKYTJYQnNCQ3VabmNHdFRzZlRlSmhLQ2Nwb2yAY3N1Yng5ZGlkOmtleTp6RG5hZWlUNXk5b1cxTVB1YWMzbWtvZm8xekphMlhCc0JDdVpuY0d0VHNmVGVKaEtDZW5vbmNlTDAwMDAwMDAwMDAwMg=="
+      ],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid-003",
+      "description": "one ES256K (secp256k1) delegation",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAsyJB8L7WTv0Fy057qm76LlM0dS6JLYKFcXer/LRx11U4YcusfBR1MXhj8Y4dj8bw3CyfTx+AJsOzVPevpjGGAaJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiCHKivwqE147SWOpPjCzmSpXlzFiotQFLscBhbsLqhUdWNzdWJ4OWRpZDprZXk6elEzc2hub3dzNHhUOHNaYkhiUUFVamVjRGk5WnBRVXdtbjdubkM3M1lKV2Rlck5mS2RhcmdzoWZhbW91bnQFZW5vbmNlTDAwMDAwMDAwMDAwNQ==",
+      "proofs": [
+        "glhAtRFdytywMQHuvEGaCK9d5/1PYJWLEZzYQlQ/p2pNvro/zHYtBljuqdlJUe3N/R9zrOPpA3gEVRM12PNlz42Y/qJhaEg0AewB5wEScW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OWRpZDprZXk6elEzc2hub3dzNHhUOHNaYkhiUUFVamVjRGk5WnBRVXdtbjdubkM3M1lKV2Rlck5mS2Nwb2yAY3N1Yng5ZGlkOmtleTp6UTNzaG5vd3M0eFQ4c1piSGJRQVVqZWNEaTlacFFVd21uN25uQzczWUpXZGVyTmZLZW5vbmNlTDAwMDAwMDAwMDAwNA=="
+      ],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid-004",
+      "description": "two delegations, root first",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAyME94cxPpHCT+hL0MgkSKz2gXRhxTIepZiW6uVLN0PTum/3k0PS7pyL8vQRFxIPmPw/Swrl0QnuM3Z7PBRxiC6JhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa2c0OU50UVIyTHlZUkRDUUZLNHcxVlZIcWh5cFpTU1JvN0hzeXVON1NWN3Y1Y3ByZoLYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ytgqWCUAAXESIAWNdA3HWna30JYIryHaefD8og67ZHQza02DUCW0B8IRY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50BWVub25jZUwwMDAwMDAwMDAwMDc=",
+      "proofs": [
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA=",
+        "glhAemKsE0LrdhVVO9oQpUUoyjoRrw9ib5TJ/qk8XvUFR1ZecMn7cW0WveqWohgQgJDHLA69lbHSqtG2HC3d/IZECKJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtnNDlOdFFSMkx5WVJEQ1FGSzR3MVZWSHFoeXBaU1NSbzdIc3l1TjdTVjd2NWNjbWRtL3BheS90cmFuc2ZlcmNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDY="
+      ],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid-005",
+      "description": "subject invokes its own capability",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAMNMORJ9o0taX0gfkVFNrsHprKmIK26mzIFh+btlK0VyPlJQwTM/5g0d/0K6AeJ+phXwRlzdmtEqaTAmoqrXTDqJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3ByZoBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2RhcmdzoWZhbW91bnQFZW5vbmNlTDAwMDAwMDAwMDAwOA==",
+      "proofs": [],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid-006",
+      "description": "powerline (null subject) as second link",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhA0TzRJfUHabQN/9TLwzES2dCTs/6jSwpdVNJXYe+RW2OEi3U59QvhLDRwaPzU6nBvN8EyjXAfgF4VyALLMWVzA6JhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa2c0OU50UVIyTHlZUkRDUUZLNHcxVlZIcWh5cFpTU1JvN0hzeXVON1NWN3Y1Y3ByZoLYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ytgqWCUAAXESICpAbpZoLxHvTHE91olCFOAU9OlxYgup5qGALeeOgD1DY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50BWVub25jZUwwMDAwMDAwMDAwMTA=",
+      "proofs": [
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA=",
+        "glhAHLJuIYP2XTeVBIILkhKprOHlJ5TnML2ayo7apd27q4i2M7x4qvkUc4+fwverJjrM4n0z8c7qLYOI7V+2YbgUAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtnNDlOdFFSMkx5WVJEQ1FGSzR3MVZWSHFoeXBaU1NSbzdIc3l1TjdTVjd2NWNjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3BvbIBjc3Vi9mVub25jZUwwMDAwMDAwMDAwMDk="
+      ],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid-007",
+      "description": "arguments satisfy the policy",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAy9KHfRHaFaqRb4btQ/fye5Y8kIP/jtXYIKNItAMkwst6DkvZuUn184Nlpv4GCpIRyJd6thShkeElgPi0yxaCBKJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiBpDYGaX6NF9+CRHac4NoHvBMjNydimWffb1UTqr4umS2NzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDEy",
+      "proofs": [
+        "glhALZ98WDE38xQj7tqiD9uiLmGghp7i+HCINKwLi5JWWAvN9GcRetiBADBm4UUBFTsX2LmAXRvW5jvechEHljBxAqJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIGDYjw9Zy5hbW91bnQKY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDEx"
+      ],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid-008",
+      "description": "nbf equals the current time",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAYrveUjPAYFxWGzPTRUz+UkUqq64kItu4VIe6dTW4ZvnCEqqb1nQb+cxt2SJs8jeasrm6LdhvzjlnRRZZZCFyDaJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiAwC1i42iQtGHn/IufofsV4My5VAvmTmUG342qbOdCaN2NzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDE0",
+      "proofs": [
+        "glhAPrgBcfpu9CzLrPwy4PvB7Qgd5e6IXrRWRFWBMcr34ea11xgn0Fgx7DnnD4Vddfm4KBi95q0aDqhdx0LGOVIaBaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY25iZhprSdIAY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMTM="
+      ],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid-009",
+      "description": "exp equals the current time",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhACCzwGUEpIJnLNO3rcFI/v+jX95E8I8bvc19miwmwHVcW9KzZMdvZYNgbYwb8LiZdjrMGAJcnDOdrfaAnGWCRA6JhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiBJZFYOb8I83Y26M7ehkeWNqZTD06k8P95QSZTHHLs3uWNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDE2",
+      "proofs": [
+        "glhAixXUtygZJBYVXjpGSyYivseoYhcRJYH6Txi+3qbcOijWdIFnAbQZmATB7EMdiZngI4FjcmIqxavqMQhkQ57ZAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa0nSAGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMTU="
+      ],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "invalid-001",
+      "description": "expired delegation",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAxKdh9LLzM75uuRvicsNvtSri46UVtCZGpb7AXLumvk+OmJDTFw3IvzmMG4MaLJHJcIVl3UK5vIwiJg+hxKeEDKJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiDvM1eY00ZD3SQ4OEgINJoYNFrdugAvveawFQzj+P43qGNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDE4",
+      "proofs": [
+        "glhANJRd5010grTocl0v6m1Zdu1K80g8svns07zUt1zYLFBCztETl9UtwRdupKUJQUqGiPnByuYcLj7cJKE4nYHNDqJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa0nR/2Npc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMTc="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "EXPIRED"
+      }
+    },
+    {
+      "id": "invalid-002",
+      "description": "delegation not active yet",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAkARVq0/dMEObSAUFuF2E7X6tGT9xgaPGcxqhc3Ax+1TYIR3dxsc/HSXN6GHeoXTqmA3MA8CzmNqXp5P6qTyUCaJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiAqPmLhZ5xE1DaYWQs9toa2POMqGe21cGXBqg4aYucuvmNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDIw",
+      "proofs": [
+        "glhAfGDUSW/H1MvIjOsowoWhaRnU4OVTKtAAx11TCUsKhm6++83+tnh4g0bwLiutuT4DeCEpe/ESJmYxuWkSpQ8MDqJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY25iZhprSdIBY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMTk="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "NOT_YET_VALID"
+      }
+    },
+    {
+      "id": "invalid-003",
+      "description": "expired invocation",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAzdrvVGIc8MrnvUqUSyxv8nbyf11AU9JG5McDgJ7efHYRaHLVp6opbzDuqlSpNRcbW77tKe4/oH9D5I15OQUVBKJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nR/2Npc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ymNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDIx",
+      "proofs": [
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "EXPIRED"
+      }
+    },
+    {
+      "id": "invalid-004",
+      "description": "proof not available",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAqVabMefJ6q/Q0IqQwOMCWVjJiom/q1f8TTwPdDDFh293eErd5YDWlDdhbBWNGRo7eKB+i0+dZlqSU0Ci5NY0D6JhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ymNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDIy",
+      "proofs": [],
+      "expected": {
+        "valid": false,
+        "code": "UNAVAILABLE_PROOF"
+      }
+    },
+    {
+      "id": "invalid-005",
+      "description": "invoker is not the audience of the last proof",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAwfPKsYYEeTED6RQS0nP3LOc3OCcJc+Dg/gKxBZtVFePGH7lqwLzKRU/tV6jzvgPmi7tPijgtpGBXAw9b57/2AqJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3NwOXNmVktWcFdBaTQzbmlITFhmR1E1TmRDVEVvaXljTG1yTFBlaHF1VnFLY3ByZoHYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ymNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDIz",
+      "proofs": [
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "INVALID_AUDIENCE"
+      }
+    },
+    {
+      "id": "invalid-006",
+      "description": "second proof issued by a stranger",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAqaU0AXMYREcz4joIqgPDBKE0YrweTzT2W64FWuyWnS2/m5oeEq3EcEnwtmvdHmapuE4B/PJJM4VTcL0N8hOIAqJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa2c0OU50UVIyTHlZUkRDUUZLNHcxVlZIcWh5cFpTU1JvN0hzeXVON1NWN3Y1Y3ByZoLYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ytgqWCUAAXESICdYW3vfgzTp5sWjYWZ+N9AFZCY18KIMRaoXGxJZIa9xY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50BWVub25jZUwwMDAwMDAwMDAwMjU=",
+      "proofs": [
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA=",
+        "glhATKl7aY667kkQkCEJvpip8q3Lbl4GNPcsVJrN7Bfy2Mr5wOeNSrvDvOK0+YYuqiOhZBX1JR4Tq738jaP7kb2jAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtnNDlOdFFSMkx5WVJEQ1FGSzR3MVZWSHFoeXBaU1NSbzdIc3l1TjdTVjd2NWNjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3NwOXNmVktWcFdBaTQzbmlITFhmR1E1TmRDVEVvaXljTG1yTFBlaHF1VnFLY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMjQ="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "INVALID_AUDIENCE"
+      }
+    },
+    {
+      "id": "invalid-007",
+      "description": "proof is about another subject",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAuYGB5BA1lrIFzkmI+Term2yq826gkm1gvKqnZyyoYTKAR5lPXwEdZ4O6pf6Om3D14eM1Y4hUOrLhKy7AZV24D6JhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiAySPmm9hMafJpQRNg+1qxHQo7KmeNlxABNTGxlFvn192NzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDI3",
+      "proofs": [
+        "glhAmlVKbLkWjRQBBkjvYuE7O7OQLhBO3AndLXcZZCd2Lg6U/OKRem51Kxh6GMmT9U/srcyC/j46sdb1ZIZfG6W4AKJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3NwOXNmVktWcFdBaTQzbmlITFhmR1E1TmRDVEVvaXljTG1yTFBlaHF1VnFLY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWtzcDlzZlZLVnBXQWk0M25pSExYZkdRNU5kQ1RFb2l5Y0xtckxQZWhxdVZxS2Vub25jZUwwMDAwMDAwMDAwMjY="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "INVALID_SUBJECT"
+      }
+    },
+    {
+      "id": "invalid-008",
+      "description": "/pay does not cover /payroll",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhA0BJGreJixzoyQZPxmVs8e9QM3aIMkJ/ov1ez8+E4D+UN0prYhk7IPzHWDXhXOBjTkfBs2ldMsS1VqZ05PFqHDaJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRoL3BheXJvbGxjZXhwGmtJ0jxjaXNzeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NwcmaB2CpYJQABcRIg37Wzbdse9Jk7HMtl7KFMC2XQOsFNH/DmONBtU52JOCxjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2RhcmdzoWZhbW91bnQFZW5vbmNlTDAwMDAwMDAwMDAyOQ==",
+      "proofs": [
+        "glhAKOhJQrcH5Gcx1H4MqKaCE+lbPL+NAn1sg79DE8bzK8ikvaUw0vyOV8vbMPVUg32SeM8UmKfqGbF616XizabuCqJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMjg="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "COMMAND_NOT_COVERED"
+      }
+    },
+    {
+      "id": "invalid-009",
+      "description": "arguments violate the policy",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAwwJ38hbEOILMPjiEQBz6BSM4h9QF71XWBhaUDVlIkl8Uu+6JNEPWZ9nZFw8+m8kIOcYy6YMcc1ail5xsmNnjAqJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiBpDYGaX6NF9+CRHac4NoHvBMjNydimWffb1UTqr4umS2NzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAtlbm9uY2VMMDAwMDAwMDAwMDMw",
+      "proofs": [
+        "glhALZ98WDE38xQj7tqiD9uiLmGghp7i+HCINKwLi5JWWAvN9GcRetiBADBm4UUBFTsX2LmAXRvW5jvechEHljBxAqJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIGDYjw9Zy5hbW91bnQKY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDEx"
+      ],
+      "expected": {
+        "valid": false,
+        "code": "POLICY_VIOLATION"
+      }
+    },
+    {
+      "id": "invalid-010",
+      "description": "child delegation omits the parent policy, which still applies",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhALy5LI+pLTJSS6zZdYYXZi8vyflygcXFdvwDcnTS74C6VOC6OxKfP0/UaJwARmoKwDmYaGXtwEeqgf/sfbLqVBKJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa2c0OU50UVIyTHlZUkRDUUZLNHcxVlZIcWh5cFpTU1JvN0hzeXVON1NWN3Y1Y3ByZoLYKlglAAFxEiBpDYGaX6NF9+CRHac4NoHvBMjNydimWffb1UTqr4umS9gqWCUAAXESIJ1/WVCeILXIFNFwpxyXnyv5jNINreg5a3k/xXR/ULHlY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50C2Vub25jZUwwMDAwMDAwMDAwMzI=",
+      "proofs": [
+        "glhALZ98WDE38xQj7tqiD9uiLmGghp7i+HCINKwLi5JWWAvN9GcRetiBADBm4UUBFTsX2LmAXRvW5jvechEHljBxAqJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIGDYjw9Zy5hbW91bnQKY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNlbm9uY2VMMDAwMDAwMDAwMDEx",
+        "glhAkp5tjJnK9wu6/FOxFW2PHC0p8QtZyqc3Y4xviFZ/amOeuOTg5LSlkKtHJGbkvL17Zcz3RwlDxmOFYB4th4YPBKJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtnNDlOdFFSMkx5WVJEQ1FGSzR3MVZWSHFoeXBaU1NSbzdIc3l1TjdTVjd2NWNjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMzE="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "POLICY_VIOLATION"
+      }
+    },
+    {
+      "id": "invalid-011",
+      "description": "powerline used as the root delegation",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhApWkDUipwSKK1rjaBRcTMECBhvilSLEJk4dUkhs8LPPbWyiTcglHO7o6b+EO9koMdLpMc8vB19zR3wWawrOtPD6JhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiCqCvM3kkXguhu6joWbt6HUTwdssSkJHzXZmb1iiHm/yWNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDM0",
+      "proofs": [
+        "glhADY83/EhYa97HKGalzHJu1qlnPddPh6rZ1mquuxyN1Xa2RrIKtWB8WGAsrvz41NqaAzb6U6cu6n/6+m5LEiPNC6JhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3Vi9mVub25jZUwwMDAwMDAwMDAwMzM="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "INVALID_CLAIM"
+      }
+    },
+    {
+      "id": "invalid-012",
+      "description": "proofs listed leaf first instead of root first",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhABg0BYnDRMnkJQeRlZczPuiyyh9bvdi/XkiE1ut22RnNKleKHU1SpNnQcBduDFLwNQHzcLPkeZcBipOXUTJ86BqJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa2c0OU50UVIyTHlZUkRDUUZLNHcxVlZIcWh5cFpTU1JvN0hzeXVON1NWN3Y1Y3ByZoLYKlglAAFxEiAFjXQNx1p2t9CWCK8h2nnw/KIOu2R0M2tNg1AltAfCEdgqWCUAAXESII+Vf39nw5yiQp8Auts+Yhkvm8eH2CRbTjvYVF3YKPjKY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50BWVub25jZUwwMDAwMDAwMDAwMzU=",
+      "proofs": [
+        "glhAemKsE0LrdhVVO9oQpUUoyjoRrw9ib5TJ/qk8XvUFR1ZecMn7cW0WveqWohgQgJDHLA69lbHSqtG2HC3d/IZECKJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtnNDlOdFFSMkx5WVJEQ1FGSzR3MVZWSHFoeXBaU1NSbzdIc3l1TjdTVjd2NWNjbWRtL3BheS90cmFuc2ZlcmNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDY=",
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "INVALID_AUDIENCE"
+      }
+    },
+    {
+      "id": "invalid-013",
+      "description": "altered invocation signature",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAUlFvhjxoQ/PlfwIj6g4wSBN2jeb5WRbgYiBT753jr2f+q1PUSqQ93/STd/2V6Oz1df2FhvUVmz8dzckgN6W8CqJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ymNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDM2",
+      "proofs": [
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "INVALID_SIGNATURE"
+      }
+    },
+    {
+      "id": "invalid-014",
+      "description": "high-S secp256k1 signature on a proof",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAQiOBmUv4i44z3L4fV/HSlombyz+Hzozp0h4/JJr6kcBagG6KhEbplQUy75y/Q8EuzNGK14Y/Dp3CoEj+deeLCKJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiAgDV8SvIWyX/io2KkF73xzcYW+y2JDMvqMYM/o61Tv8GNzdWJ4OWRpZDprZXk6elEzc2hub3dzNHhUOHNaYkhiUUFVamVjRGk5WnBRVXdtbjdubkM3M1lKV2Rlck5mS2RhcmdzoWZhbW91bnQFZW5vbmNlTDAwMDAwMDAwMDAzNw==",
+      "proofs": [
+        "glhAtRFdytywMQHuvEGaCK9d5/1PYJWLEZzYQlQ/p2pNvrrAM4nS+acRVia2rhIyAuCLDcrz4zdESyiJ+WsnAKioQ6JhaEg0AewB5wEScW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OWRpZDprZXk6elEzc2hub3dzNHhUOHNaYkhiUUFVamVjRGk5WnBRVXdtbjdubkM3M1lKV2Rlck5mS2Nwb2yAY3N1Yng5ZGlkOmtleTp6UTNzaG5vd3M0eFQ4c1piSGJRQVVqZWNEaTlacFFVd21uN25uQzczWUpXZGVyTmZLZW5vbmNlTDAwMDAwMDAwMDAwNA=="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "INVALID_SIGNATURE"
+      }
+    },
+    {
+      "id": "invalid-015",
+      "description": "varsig header names another algorithm than the issuer key",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhABU5nJLIjYlmhlR6JXG7wg877OJIyct7CEbq6PJQv7aGO9EZEH1BRgBPtoFGXWbXavVx9ONQaoDmHiPWFPPSsCqJhaEg0AewB5wEScW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ymNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDM2",
+      "proofs": [
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "INVALID_SIGNATURE"
+      }
+    },
+    {
+      "id": "invalid-016",
+      "description": "addressed to another executor",
+      "now": 1800000000,
+      "executor": "did:key:z6Mksp9sfVKVpWAi43niHLXfGQ5NdCTEoiycLmrLPehquVqK",
+      "invocation": "glhAHbBHeH0Ut2V9DHqFUT5Cr7Pq6KZ97ax+ildW2/bVBSHfyeLuZU9G9BYuHE684DKopkMJhZYO+TyffwK7doRPCaJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ymNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDM4",
+      "proofs": [
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA="
+      ],
+      "expected": {
+        "valid": false,
+        "code": "WRONG_EXECUTOR"
+      }
+    },
+    {
+      "id": "invalid-017",
+      "description": "revoked delegation",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhASP8BXAiGAmE20VZwLHYOZ9/uzcC3QOaCwQL8ZTokKvjBjmzhMAoWCw5uSEN1dYrdGazYs2ZHEpydMpcl96WwB6JhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ymNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDM5",
+      "proofs": [
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA="
+      ],
+      "revoked": [
+        "bafyreiepsv7x6z6dtsrefhyaxlnt4yqzf6n4pb6yernu4o6ykro5qkhyzi"
+      ],
+      "expected": {
+        "valid": false,
+        "code": "REVOKED"
+      }
+    },
+    {
+      "id": "contested-001",
+      "description": "powerline with a broader command than its parent",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhAIbr5FdmhhRA03jn0HGmlhiDJeBSA44J4pE5ej05dWJut+DCIebFQQIu5QagHGH40fylzY+E95kExuLky7xQ/DKJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa2c0OU50UVIyTHlZUkRDUUZLNHcxVlZIcWh5cFpTU1JvN0hzeXVON1NWN3Y1Y3ByZoLYKlglAAFxEiBWvJDfwGz3ZI6XIj7VbzOGj6EIfrQ0rvS42t6ydwoudNgqWCUAAXESIEA3dkMdJveghucNnau8drYDD5L6bGYE8D+XNu11+8+NY3N1Yng4ZGlkOmtleTp6Nk1rdFVMdWRUdEFzQWhSZWdZUGlaNjYzMVJWM3ZpdjEycWQ0R1FGOHoxeEIyMlNkYXJnc6FmYW1vdW50BWVub25jZUwwMDAwMDAwMDAwNDI=",
+      "proofs": [
+        "glhATuS9Mswvy69SsLrxp3PrTR2vioxrScQMwe9RKXgGqh71w6hTtYDTJdHUdvKZ+eukqiE0U6n4YUoB/AE3WmEFB6JhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwNDA=",
+        "glhAv14ke1VO75Ov8k6z1LwcUmlzaS/kepYZY5AkqgRXDk31OYe4xW9DG7gyotrSMwO4LPD2845aXjmY0qhhUg4lCKJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtnNDlOdFFSMkx5WVJEQ1FGSzR3MVZWSHFoeXBaU1NSbzdIc3l1TjdTVjd2NWNjbWRhL2NleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3BvbIBjc3Vi9mVub25jZUwwMDAwMDAwMDAwNDE="
+      ],
+      "contested": "The delegation spec draws this chain as valid (Powerline diagram), while the core spec says each delegation must restate or attenuate.",
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "contested-002",
+      "description": "aud is present and equal to sub",
+      "now": 1800000000,
+      "executor": "did:key:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "invocation": "glhAiJxnOZNaUz06/lc+986jO7SSiNvZRHTpDEgEDrdezt+Onk/l66A8DuR0esX7vVDsLjK1+YrzKQo9nppHOjJ1CqJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiCPlX9/Z8OcokKfALrbPmIZL5vHh9gkW0472FRd2Cj4ymNzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDQz",
+      "proofs": [
+        "glhAYnz6nw6LnA7yJWDm85RrspGp/G0XMRBQ9scHUOGBWvdfhcDXiNXPOCp282+Kmbs2OcmddFs3JBedIhuYIS+yAaJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIBjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwMDA="
+      ],
+      "contested": "The invocation spec says aud MUST be omitted in this case, but its own examples include it.",
+      "expected": {
+        "valid": false,
+        "code": "MALFORMED"
+      }
+    },
+    {
+      "id": "contested-003",
+      "description": "\"!=\" on a missing top-level key",
+      "now": 1800000000,
+      "executor": "did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7",
+      "invocation": "glhA3HtDY4HdGg5BkC5cD/A7I5NvBTz6oInKNVnfU3L/LylsTEM6Vrl4w933vfqCagFVpgQqqlIcEaq+qgBtTLFsBKJhaEg0Ae0B7QETcW51Y2FuL2ludkAxLjAuMKhjYXVkeDhkaWQ6a2V5Ono2TWt0d3RxQXp1RDVGNzd0QU1CTXdOczFLeWJaZWZmNjFFZWhWOXhCMVpwWFFHN2NjbWRtL3BheS90cmFuc2ZlcmNleHAaa0nSPGNpc3N4OGRpZDprZXk6ejZNa3FHQzNuV1poWWllRVZUVkRLVzV2NTg4Q2lHZnNEU21SVkc5Wnd3V1R2TFNLY3ByZoHYKlglAAFxEiB7v1eVF27tQNQnx4i4+ItjZwOT4KaexnVAHMuHkgtO02NzdWJ4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTZGFyZ3OhZmFtb3VudAVlbm9uY2VMMDAwMDAwMDAwMDQ1",
+      "proofs": [
+        "glhA7GifGJmNTE/sN1ebYVD4c1vCCCUyXSgRqgmWNjZAOpE90YTLFfFbDMtyLnw26t5QFeDEB9PcOD2aokVPKqXAAqJhaEg0Ae0B7QETcW51Y2FuL2RsZ0AxLjAuMKdjYXVkeDhkaWQ6a2V5Ono2TWtxR0MzbldaaFlpZUVWVFZES1c1djU4OENpR2ZzRFNtUlZHOVp3d1dUdkxTS2NjbWRkL3BheWNleHAaa1MMgGNpc3N4OGRpZDprZXk6ejZNa3RVTHVkVHRBc0FoUmVnWVBpWjY2MzFSVjN2aXYxMnFkNEdRRjh6MXhCMjJTY3BvbIGDYiE9ZS5tZW1vZ2Jsb2NrZWRjc3VieDhkaWQ6a2V5Ono2TWt0VUx1ZFR0QXNBaFJlZ1lQaVo2NjMxUlYzdml2MTJxZDRHUUY4ejF4QjIyU2Vub25jZUwwMDAwMDAwMDAwNDQ="
+      ],
+      "contested": "The delegation spec says a missing map key selects null, and also that an unresolved selector makes the statement false.",
+      "expected": {
+        "valid": true
+      }
+    }
+  ]
+}

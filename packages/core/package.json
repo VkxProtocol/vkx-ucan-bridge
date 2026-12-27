@@ -1,0 +1,23 @@
+{
+  "name": "@vkx-ucan-bridge/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Experimental UCAN 1.0 validation: envelope, proof chain, policy, replay and spending interfaces.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@ipld/dag-cbor": "11.0.0",
+    "@noble/curves": "2.5.2",
+    "multiformats": "14.0.8"
+  }
+}
